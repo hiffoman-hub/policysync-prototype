@@ -1,0 +1,139 @@
+[
+  {
+    "id": "policy_economy_001",
+    "category": "economy",
+    "name": "스테이지 클리어 보상",
+    "version": "1.0.0",
+    "rules": [{ "key": "stage_clear_gold", "value": 100, "unit": "gold" }],
+    "related_policies": ["policy_economy_002", "policy_monetization_004", "policy_balance_001", "policy_ua_002", "policy_ua_003"],
+    "last_modified": "2026-04-10",
+    "owner": "기획팀"
+  },
+  {
+    "id": "policy_economy_002",
+    "category": "economy",
+    "name": "광고 시청 보상",
+    "version": "1.0.0",
+    "rules": [{ "key": "rewarded_ad_gold", "value": 50, "unit": "gold" }],
+    "related_policies": ["policy_economy_001", "policy_monetization_002", "policy_monetization_001", "policy_ua_002"],
+    "last_modified": "2026-04-11",
+    "owner": "기획팀"
+  },
+  {
+    "id": "policy_economy_003",
+    "category": "economy",
+    "name": "데일리 로그인 보상",
+    "version": "1.0.0",
+    "rules": [{ "key": "daily_login_gold", "value": 30, "unit": "gold" }],
+    "related_policies": ["policy_economy_001", "policy_monetization_004", "policy_ua_002"],
+    "last_modified": "2026-04-08",
+    "owner": "라이브운영팀"
+  },
+  {
+    "id": "policy_balance_001",
+    "category": "balance",
+    "name": "난이도 곡선",
+    "version": "1.0.0",
+    "rules": [
+      { "key": "stage_1_10", "value": "Easy", "unit": "tier" },
+      { "key": "stage_11_30", "value": "Normal", "unit": "tier" },
+      { "key": "stage_31_plus", "value": "Hard", "unit": "tier" }
+    ],
+    "related_policies": ["policy_economy_001", "policy_balance_002", "policy_ua_002"],
+    "last_modified": "2026-04-09",
+    "owner": "밸런스팀"
+  },
+  {
+    "id": "policy_balance_002",
+    "category": "balance",
+    "name": "스테이지 소비 에너지",
+    "version": "1.0.0",
+    "rules": [{ "key": "energy_per_stage", "value": 1, "unit": "energy" }],
+    "related_policies": ["policy_balance_003", "policy_balance_001", "policy_monetization_001", "policy_ua_001", "policy_ua_002"],
+    "last_modified": "2026-04-13",
+    "owner": "밸런스팀"
+  },
+  {
+    "id": "policy_balance_003",
+    "category": "balance",
+    "name": "에너지 회복 시간",
+    "version": "1.0.0",
+    "rules": [{ "key": "energy_regen_minutes", "value": 5, "unit": "minutes" }],
+    "related_policies": ["policy_balance_002", "policy_ua_001", "policy_ua_002", "policy_monetization_003"],
+    "last_modified": "2026-04-12",
+    "owner": "라이브운영팀"
+  },
+  {
+    "id": "policy_monetization_001",
+    "category": "monetization",
+    "name": "인터스티셜 광고 주기",
+    "version": "1.0.0",
+    "rules": [{ "key": "interstitial_every_stages", "value": 5, "unit": "stages" }],
+    "related_policies": ["policy_economy_002", "policy_balance_002", "policy_ua_003"],
+    "last_modified": "2026-04-07",
+    "owner": "광고수익팀"
+  },
+  {
+    "id": "policy_monetization_002",
+    "category": "monetization",
+    "name": "리워드 광고 쿨타임",
+    "version": "1.0.0",
+    "rules": [{ "key": "rewarded_ad_cooldown", "value": 30, "unit": "seconds" }],
+    "related_policies": ["policy_economy_002", "policy_monetization_001", "policy_ua_003"],
+    "last_modified": "2026-04-06",
+    "owner": "광고수익팀"
+  },
+  {
+    "id": "policy_monetization_003",
+    "category": "monetization",
+    "name": "IAP 노광고 패키지",
+    "version": "1.0.0",
+    "rules": [{ "key": "remove_ads_price", "value": 2.99, "unit": "usd" }],
+    "related_policies": ["policy_monetization_001", "policy_monetization_002", "policy_economy_001", "policy_balance_003", "policy_ua_003"],
+    "last_modified": "2026-04-05",
+    "owner": "BM팀"
+  },
+  {
+    "id": "policy_monetization_004",
+    "category": "monetization",
+    "name": "상점 아이템 가격",
+    "version": "1.0.0",
+    "rules": [
+      { "key": "shop_item_price_min", "value": 500, "unit": "gold" },
+      { "key": "shop_item_price_max", "value": 2000, "unit": "gold" }
+    ],
+    "related_policies": ["policy_economy_001", "policy_economy_003", "policy_monetization_003", "policy_ua_003"],
+    "last_modified": "2026-04-04",
+    "owner": "경제디자인팀"
+  },
+  {
+    "id": "policy_ua_001",
+    "category": "ua",
+    "name": "목표 CPI",
+    "version": "1.0.0",
+    "rules": [{ "key": "target_cpi", "value": 0.3, "unit": "usd" }],
+    "related_policies": ["policy_balance_002", "policy_balance_003", "policy_ua_002", "policy_ua_003"],
+    "last_modified": "2026-04-03",
+    "owner": "UA팀"
+  },
+  {
+    "id": "policy_ua_002",
+    "category": "ua",
+    "name": "D1 리텐션 목표",
+    "version": "1.0.0",
+    "rules": [{ "key": "d1_retention_target", "value": 40, "unit": "percent" }],
+    "related_policies": ["policy_economy_001", "policy_economy_002", "policy_economy_003", "policy_balance_001", "policy_balance_002", "policy_balance_003", "policy_ua_001"],
+    "last_modified": "2026-04-02",
+    "owner": "UA팀"
+  },
+  {
+    "id": "policy_ua_003",
+    "category": "ua",
+    "name": "ROAS D7 목표",
+    "version": "1.0.0",
+    "rules": [{ "key": "roas_d7_target", "value": 15, "unit": "percent" }],
+    "related_policies": ["policy_economy_001", "policy_monetization_001", "policy_monetization_002", "policy_monetization_003", "policy_monetization_004", "policy_ua_001"],
+    "last_modified": "2026-04-01",
+    "owner": "UA팀"
+  }
+]
